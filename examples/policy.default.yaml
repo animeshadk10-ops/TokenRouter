@@ -1,0 +1,42 @@
+# Example default policy (free-only, safety margin 20%, React + FastAPI preset)
+policy:
+  default: free_only
+  safety_margin_pct: 20
+
+  planner:
+    model: antigravity
+    mode: auto
+    max_task_tokens: 60000
+
+  paid:
+    require_approval: true
+    allow_auto_escalate: false
+    spend_cap_usd: 5.0
+    approve_scope: per_area
+
+  tiers:
+    P0: { budget_pct: 50, context: full,    retries: 3, review: cross_model }
+    P1: { budget_pct: 30, context: slice,   retries: 2, review: security_gate }
+    P2: { budget_pct: 15, context: minimal, retries: 1, review: security_gate }
+    P3: { budget_pct: 5,  context: single,  retries: 1, review: lint }
+
+  rules:
+    never:
+      auth: [freebuff]
+      secrets: [freebuff]
+    prefer:
+      frontend: [antigravity]
+
+  limits:
+    max_fix_rounds: 3
+    max_handoff_retries: 2
+    stop_at_quota_share_pct: 80
+
+  gates:
+    preset: react_fastapi
+    build_lint: []
+    unit_tests: []
+    contract_tests: []
+    secret_scan: []
+    dependency_audit: []
+    static_analysis: []

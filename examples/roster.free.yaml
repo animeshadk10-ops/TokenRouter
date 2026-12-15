@@ -1,0 +1,34 @@
+# Example free-only roster configuration
+roster:
+  antigravity:
+    run: cli
+    command: agy -p --output-format json --mode accept-edits
+    tier: free
+    quota: { tokens: 300000 }
+    resets: weekly
+    context: 128k
+    strengths: [architecture, frontend, ui, backend]
+    data_policy: unknown
+    last_checked: 2026-12-15
+
+  opencode:
+    run: cli
+    command: opencode run --format json --auto
+    tier: free
+    quota: { tokens: 500000 }
+    resets: monthly
+    context: 128k
+    strengths: [backend, crud]
+    data_policy: unknown
+    last_checked: 2026-12-15
+
+  freebuff:
+    run: manual
+    command: freebuff
+    tier: free
+    quota: { requests: 100, tokens_per_unit: 15000 }
+    resets: daily
+    context: 128k
+    strengths: [backend, tests]
+    data_policy: may_train
+    last_checked: 2026-12-15

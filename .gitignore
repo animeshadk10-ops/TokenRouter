@@ -1,0 +1,18 @@
+# Python & packaging
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Token Router runtime state (local per-machine/session)
+.tr/logs/
+.tr/tmp/
+.tr/prompts/
+
+# OS / Editors
+.DS_Store
+Thumbs.db

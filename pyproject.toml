@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "token-router"
+version = "0.1.0"
+description = "Quota-aware CLI scheduler that routes AI coding tasks by priority, budget, and safety gates."
+readme = "Token Router project documentation and build plan.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.15.0",
+    "pydantic>=2.10.0",
+    "PyYAML>=6.0.2",
+    "rich>=13.9.0",
+    "GitPython>=3.1.43",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+tr = "token_router.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/token_router"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

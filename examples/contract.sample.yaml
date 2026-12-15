@@ -1,0 +1,24 @@
+# Sample shared API contract (.tr/contract.yaml)
+version: 1
+services:
+  api:
+    base_url: /api/v1
+    endpoints:
+      - method: POST
+        path: /auth/login
+        auth: none
+        request:
+          email: string
+          password: string
+        response_200:
+          access_token: string
+          token_type: string
+          expires_in: integer
+      - method: GET
+        path: /tasks
+        auth: bearer
+        response_200:
+          items:
+            - id: string
+              title: string
+              status: string
